@@ -65,3 +65,5 @@ http://lgp-feature-builds.s3.amazonaws.com/LGP-core-<feature_branch_name>-<date>
 ```
 
 As this process is the most manual (as it should only be used by developers), there is a little bit of friction. Feel free to raise an issue or contact [me](mailto:jed.simson@gmail.com) if you are unable to access the builds for your feature branch.
+
+*Note: In the future, it is planned to provide a nicer interface for viewing/downloading feature branch builds -- but for now using the S3 API manually is the only way.*
