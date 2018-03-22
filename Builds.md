@@ -50,20 +50,6 @@ To deploy a feature branch build, it is not necessary to create a tagged commit 
 - Creates two build artefacts with the names `LGP-core-$branch_name-$now.jar` and `LGP-examples-$branch_name-$now.jar`, where `$branch_name` is the name of the feature branch and `$now` is the build date (e.g. `2018-03-17`).
 - Deploys the artefacts to Amazon S3 to the bucket `lgp-feature-builds`.
 
-The build artefacts deployed to this bucket can be viewed [here](http://lgp-feature-builds.s3.amazonaws.com/?versions). Each artefact is versioned, so that subsequent builds don't overwrite the previous build. The latest build is indicated by the `IsLatest` flag in the response returned. If you want to download a specific version you will need to grab the version ID from the response too.
+The build artefacts deployed to this bucket can be viewed [here](http://lgp-builds.jedsimson.co.nz/app/). Each artefact is versioned, so that subsequent builds don't overwrite the previous build. The latest build is indicated by the `Is Latest` column. If you want to download a specific version, simply select the download option for the version you are after.
 
-To download the artefact for a feature branch and a specific version, simply navigate to: 
-
-```
-http://lgp-feature-builds.s3.amazonaws.com/LGP-core-<feature_branch_name>-<date>.jar?versionId=<version_id>
-```
-
-If you just want to download the latest artefact for a feature branch, you can navigate to:
-
-```
-http://lgp-feature-builds.s3.amazonaws.com/LGP-core-<feature_branch_name>-<date>.jar
-```
-
-As this process is the most manual (as it should only be used by developers), there is a little bit of friction. Feel free to raise an issue or contact [me](mailto:jed.simson@gmail.com) if you are unable to access the builds for your feature branch.
-
-*Note: In the future, it is planned to provide a nicer interface for viewing/downloading feature branch builds -- but for now using the S3 API manually is the only way.*
+This interface should be considered as a beta release, as there may still be some issues. Future releases will allow you to delete builds if you no longer want them or want to clean up the build server. For now, all build artefacts will expire 31 days after creation.
