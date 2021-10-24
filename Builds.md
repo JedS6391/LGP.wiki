@@ -26,7 +26,7 @@ The *CI* workflow is configured to run whenever changes are pushed to any branch
 
 **Release**
 
-The *Release* workflow is nearly identical to the *CI* workflow. The only exception being that it will only be triggered when changes are pushed to the `master` branch. 
+The *Release* workflow is nearly identical to the *CI* workflow. The only exception being that it will only be triggered when changes are pushed to the `master` branch. This workflow will also re-generate API documentation (JavaDoc and KDoc) and publish it to GitHub pages (using the `docs` branch).
 
 **Publish**
 
